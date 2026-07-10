@@ -1,0 +1,49 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="128"
+    android:viewportHeight="128">
+    <!--
+        Flame silhouette — monochrome white for Android notification / status-bar.
+        Based on the fire SVG supplied for this project. Gradients are stripped
+        (Android notification icons must be single-colour). The outer flame body
+        forms a recognisable torch shape distinct from all other project icons.
+    -->
+
+    <!-- Outer flame body -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M77.54,4.22
+          c0,0 -2.01,5.7 -0.27,15.78
+          c0.8,4.63 4.6,11.71 7.48,16.8
+          c8.88,15.73 3.75,29.99 3.75,29.99
+          s3.66,-5.96 8.22,-13.51
+          c4.58,-7.57 11.3,-10.82 11.3,-10.82
+          s-2.16,3.12 -2.87,14.75
+          c-0.62,10.28 4.23,20.78 2.87,32.31
+          c-1.87,15.78 -18.13,30.28 -32.25,32.88
+          c-10.23,1.88 -20.13,1.8 -31.1,-4.31
+          c-17.29,-9.64 -25.74,-28.43 -24.9,-45.41
+          c0.78,-15.56 11.66,-32.63 11.14,-30.31
+          C27.27,58.61 41.27,67.4 41.27,67.4
+          s-4.67,-22.83 6.65,-40.08
+          S77.54,4.22 77.54,4.22
+          Z"/>
+
+    <!-- Inner flame highlight (cut-out effect via even-odd or separate path) -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:fillAlpha="0.35"
+        android:pathData="M62.46,43.73
+          c0,0 1.18,15.15 -6.58,27.34
+          c-3.74,5.88 -11.76,11.92 -15.15,19.27
+          c-3.38,7.32 -3.61,16.45 1.5,24.6
+          c4.8,7.65 19.65,8.75 21.41,8.83
+          c11.34,0.46 31.34,-6.7 24.81,-30.61
+          c-2.06,-7.54 -7.43,-10.77 -7.43,-10.77
+          s0.33,3.81 -2.65,8.64
+          S71,96.8 71,96.8
+          s12.05,-10.01 5.18,-31.89
+          C72.39,52.83 62.46,43.73 62.46,43.73
+          Z"/>
+</vector>

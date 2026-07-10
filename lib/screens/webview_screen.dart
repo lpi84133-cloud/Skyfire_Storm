@@ -25,7 +25,7 @@ class _WebViewScreenState extends State<WebViewScreen> {
     super.initState();
     _controller = WebViewController()
       ..setJavaScriptMode(JavaScriptMode.unrestricted)
-      ..setBackgroundColor(const Color(AppColors.deepBlue))
+      ..setBackgroundColor(Colors.white)
       ..setNavigationDelegate(NavigationDelegate(
         onPageStarted: (_) {
           if (mounted) setState(() => _loading = true);
@@ -63,15 +63,20 @@ class _WebViewScreenState extends State<WebViewScreen> {
         title: Text(widget.title,
             style: const TextStyle(fontWeight: FontWeight.bold)),
       ),
-      body: Stack(
-        children: [
-          if (!_error) WebViewWidget(controller: _controller),
-          if (_loading && !_error)
-            const Center(
-              child: CircularProgressIndicator(color: Color(AppColors.gold)),
-            ),
-          if (_error) _errorView(),
-        ],
+      body: ColoredBox(
+        // White while the page loads so dark text is always readable.
+        color: Colors.white,
+        child: Stack(
+          fit: StackFit.expand,
+          children: [
+            if (!_error) WebViewWidget(controller: _controller),
+            if (_loading && !_error)
+              const Center(
+                child: CircularProgressIndicator(color: Color(AppColors.gold)),
+              ),
+            if (_error) _errorView(),
+          ],
+        ),
       ),
     );
   }

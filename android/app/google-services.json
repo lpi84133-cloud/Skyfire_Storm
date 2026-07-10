@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "981598514419",
+    "project_id": "skyfire-storm",
+    "storage_bucket": "skyfire-storm.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:981598514419:android:0263b7d154e3602ab81b86",
+        "android_client_info": {
+          "package_name": "com.zeus.skyfirestorm"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBiRInflGSOneYhc4jjlp0yIfXvOUHTbYg"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
