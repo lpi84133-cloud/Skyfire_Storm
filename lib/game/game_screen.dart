@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 
 import '../app_assets.dart';
+import '../bridge/insight.dart';
 import '../services/progress_service.dart';
 import 'level_data.dart';
 
@@ -47,6 +48,8 @@ class _GameScreenState extends State<GameScreen>
   void initState() {
     super.initState();
     _ticker = createTicker(_onTick);
+    Insight.screen('game');
+    Insight.tag('level', '${widget.level}');
   }
 
   @override

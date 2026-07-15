@@ -1,3 +1,4 @@
+import 'package:clarity_flutter/clarity_flutter.dart';
 import 'package:firebase_app_check/firebase_app_check.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/foundation.dart';
@@ -5,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import 'app_assets.dart';
+import 'bridge/insight.dart';
 import 'launch_dispatcher.dart';
 import 'wire/herald_relay.dart';
 import 'wire/masked_http.dart';
@@ -58,12 +60,15 @@ Future<void> main() async {
   final OracleGate oracle = OracleGate(locker);
   final ThunderBell bell = ThunderBell(locker);
 
-  runApp(SkyfireStormApp(
-    locker: locker,
-    scout: scout,
-    herald: herald,
-    oracle: oracle,
-    bell: bell,
+  runApp(ClarityWidget(
+    clarityConfig: Insight.config,
+    app: SkyfireStormApp(
+      locker: locker,
+      scout: scout,
+      herald: herald,
+      oracle: oracle,
+      bell: bell,
+    ),
   ));
 }
 

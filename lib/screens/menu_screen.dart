@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../app_assets.dart';
+import '../bridge/insight.dart';
 import '../game/game_screen.dart';
 import '../services/progress_service.dart';
 import 'levels_screen.dart';
@@ -14,6 +15,12 @@ class MenuScreen extends StatefulWidget {
 }
 
 class _MenuScreenState extends State<MenuScreen> {
+  @override
+  void initState() {
+    super.initState();
+    Insight.screen('menu');
+  }
+
   Future<void> _openLevels() async {
     await Navigator.of(context).push(
       MaterialPageRoute(builder: (_) => const LevelsScreen()),

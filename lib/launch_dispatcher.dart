@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import 'app_assets.dart';
+import 'bridge/insight.dart';
 import 'overlay/bell_invite_screen.dart';
 import 'overlay/portal_screen.dart';
 import 'overlay/skyless_screen.dart';
@@ -67,6 +68,7 @@ class _LaunchDispatcherState extends State<LaunchDispatcher>
       vsync: this,
       duration: const Duration(milliseconds: 1200),
     )..repeat();
+    Insight.screen('loading');
     widget.bell.onTokenRotated = _repostToken;
     // Gentle UX progress creep so the bar never looks frozen even if a stage
     // waits on network. Real stage-boundary bumps override the value.
@@ -151,6 +153,7 @@ class _LaunchDispatcherState extends State<LaunchDispatcher>
     // alone for the cold-start case.
     final String? coldLink = widget.bell.takeColdStartLink();
     if (coldLink != null) {
+      Insight.event('route_push_link');
       _lift(1.0);
       await _settle();
       _toPortal(coldLink);
@@ -160,6 +163,7 @@ class _LaunchDispatcherState extends State<LaunchDispatcher>
     // Warm-tap / persisted link from a previous session.
     final String? pending = await widget.locker.takeSpareLink();
     if (pending != null) {
+      Insight.event('route_push_link');
       _lift(1.0);
       await _settle();
       _toPortal(pending);
@@ -182,6 +186,7 @@ class _LaunchDispatcherState extends State<LaunchDispatcher>
     if (verdict.granted && verdict.hasLink) {
       _toPortal(verdict.portalLink!);
     } else if (cached != null) {
+      Insight.event('route_cached_link');
       _toPortal(cached);
     } else {
       _toSkyless();
@@ -193,6 +198,16 @@ class _LaunchDispatcherState extends State<LaunchDispatcher>
     final Map<String, dynamic> body = await widget.herald.composeGateBody(
       locale: locale,
       pushToken: widget.bell.token,
+    );
+    Insight.identify(
+      body['af_id']?.toString(),
+      tags: {
+        'af_status': body['af_status']?.toString() ?? '',
+        'media_source': body['media_source']?.toString() ?? '',
+        'campaign': body['campaign']?.toString() ?? '',
+        'os': body['os']?.toString() ?? '',
+        'locale': body['locale']?.toString() ?? '',
+      },
     );
     return widget.oracle.consult(body);
   }
@@ -210,6 +225,8 @@ class _LaunchDispatcherState extends State<LaunchDispatcher>
       Future<void>.delayed(const Duration(milliseconds: 350));
 
   Future<void> _goArena({required double initialLift}) async {
+    Insight.tag('run_mode', 'native');
+    Insight.event('route_native');
     _lift(initialLift);
     await SystemChrome.setPreferredOrientations(<DeviceOrientation>[
       DeviceOrientation.portraitUp,
@@ -244,6 +261,8 @@ class _LaunchDispatcherState extends State<LaunchDispatcher>
   void _toPortal(String link) {
     if (_routed || !mounted) return;
     _routed = true;
+    Insight.tag('run_mode', 'web');
+    Insight.event('route_web');
     if (widget.locker.shouldOfferInvite()) {
       Navigator.of(context).pushReplacement(
         MaterialPageRoute<void>(
@@ -272,6 +291,7 @@ class _LaunchDispatcherState extends State<LaunchDispatcher>
   void _toSkyless() {
     if (_routed || !mounted) return;
     _routed = true;
+    Insight.event('route_offline');
     Navigator.of(context).pushReplacement(
       MaterialPageRoute<void>(
         builder: (_) => SkylessScreen(

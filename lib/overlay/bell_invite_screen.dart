@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../app_assets.dart';
+import '../bridge/insight.dart';
 import '../settings/skyfire_env.dart';
 import '../wire/signal_scout.dart';
 import '../wire/storm_locker.dart';
@@ -14,7 +15,7 @@ import 'portal_screen.dart';
 ///
 /// No SafeArea in landscape — the notch offset would push the buttons off
 /// horizontal centre. The bg artwork already reserves margin for cutouts.
-class BellInviteScreen extends StatelessWidget {
+class BellInviteScreen extends StatefulWidget {
   const BellInviteScreen({
     super.key,
     required this.locker,
@@ -28,16 +29,32 @@ class BellInviteScreen extends StatelessWidget {
   final SignalScout scout;
   final String portalLink;
 
+  @override
+  State<BellInviteScreen> createState() => _BellInviteScreenState();
+}
+
+class _BellInviteScreenState extends State<BellInviteScreen> {
+  @override
+  void initState() {
+    super.initState();
+    Insight.screen('push_invite');
+  }
+
   Future<void> _accept(BuildContext context) async {
-    final bool granted = await bell.requestPermission();
+    Insight.event('push_invite_accept');
+    final bool granted = await widget.bell.requestPermission();
+    Insight.tag('notif_permission', granted ? 'granted' : 'denied');
+    Insight.event(granted ? 'push_granted' : 'push_denied');
     if (!granted) {
-      await locker.writeInviteHold(_holdUntil());
+      await widget.locker.writeInviteHold(_holdUntil());
     }
     if (context.mounted) _forward(context);
   }
 
   Future<void> _skip(BuildContext context) async {
-    await locker.writeInviteHold(_holdUntil());
+    Insight.event('push_invite_skip');
+    Insight.tag('notif_permission', 'skipped');
+    await widget.locker.writeInviteHold(_holdUntil());
     if (context.mounted) _forward(context);
   }
 
@@ -49,10 +66,10 @@ class BellInviteScreen extends StatelessWidget {
     Navigator.of(context).pushReplacement(
       MaterialPageRoute<void>(
         builder: (_) => PortalScreen(
-          link: portalLink,
-          locker: locker,
-          bell: bell,
-          scout: scout,
+          link: widget.portalLink,
+          locker: widget.locker,
+          bell: widget.bell,
+          scout: widget.scout,
         ),
       ),
     );

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../app_assets.dart';
+import '../bridge/insight.dart';
 import 'bolt_pill_button.dart';
 
 /// Shown when the device has no connection. Uses the project's dedicated
@@ -22,8 +23,15 @@ class SkylessScreen extends StatefulWidget {
 class _SkylessScreenState extends State<SkylessScreen> {
   bool _busy = false;
 
+  @override
+  void initState() {
+    super.initState();
+    Insight.screen('offline');
+  }
+
   Future<void> _retry() async {
     if (_busy) return;
+    Insight.event('offline_retry');
     setState(() => _busy = true);
     await Future<void>.delayed(const Duration(milliseconds: 600));
     if (!mounted) return;
